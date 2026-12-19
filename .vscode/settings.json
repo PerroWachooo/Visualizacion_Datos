@@ -1,0 +1,4 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/04_Aguas_Andinas_alumnos/.venv",
+  "python.terminal.activateEnvironment": true
+}

@@ -1,0 +1,13 @@
+{
+  "base_url": "/",
+  "hostname": "127.0.0.1",
+  "password": false,
+  "pid": 12399,
+  "port": 8888,
+  "root_dir": "/Users/psychobb/Documents/Universidad/2-2026/Visualizacion/Visualizacion_Datos/04_Aguas_Andinas_alumnos",
+  "secure": false,
+  "sock": "",
+  "token": "109cc939c3c3866926675f5aaa033a73ead82ce554711b35",
+  "url": "http://127.0.0.1:8888/",
+  "version": "2.21.1"
+}
