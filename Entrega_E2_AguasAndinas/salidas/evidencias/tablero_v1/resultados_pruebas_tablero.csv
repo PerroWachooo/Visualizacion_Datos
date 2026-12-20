@@ -1,0 +1,9 @@
+prueba,resultado,detalle
+test_1_filtro_vacio,OK,"kpi_vista, ranking, metricas_calidad, datos_mapa_calor y 8 figuras con filtro vacío"
+test_2_denominador_cero,OK,diferencia con denominador 0 da NaN y Sin datos
+test_3_segmento_pequeno,OK,A-S00 el 2025-10-01 con 24 horas esperadas
+test_4_concordancia_vista_exportacion,OK,"numerador, denominador y valor de 6 KPI iguales a control_octubre.csv, y CSV de ida y vuelta"
+test_5_mapa_distingue_ausente_invalida_y_cero,OK,"ausente con ∅, inválida con × y cero real con valor 0"
+test_6_metricas_globales_y_filtradas,OK,4 métricas filtrables reproducen el global y cobertura analítica filtrada usa las horas esperadas del filtro
+test_7_ranking_criterios,OK,"top3 percentiles A-S25, A-S20, A-S23 y brecha A-S23, A-S20, A-S25"
+test_8_app_arranque_y_filtro_vacio,OK,"arranque, sectores vacíos y un solo sector sin excepciones"
