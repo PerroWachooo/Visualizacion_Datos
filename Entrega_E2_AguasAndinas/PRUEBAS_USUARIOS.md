@@ -1,17 +1,22 @@
 # Protocolo de pruebas con usuarios (Sepu · E2/E3)
 
-**Estado:** protocolo y respuestas de referencia listos; **pendiente de ejecutar** cuando Byron libere la V1 y V2 del tablero en Python (`app.py`).  
-**Regla:** registrar únicamente sesiones reales con **3–5 participantes externos** usando códigos anónimos (`P01`…`P05`) en [bitacora_pruebas_usuarios.csv](salidas/tablas/bitacora_pruebas_usuarios.csv). No inventar datos.
+**Estado:** tablero **V1 congelado** (`app_v1.py`) listo para correr la **Ronda 1** con **3–5 participantes externos** (`P01`–`P05`).  
+**Regla:** registrar únicamente sesiones reales en [bitacora_pruebas_usuarios.csv](salidas/tablas/bitacora_pruebas_usuarios.csv). No inventar participantes ni tiempos.
 
-## Diseño de sesiones
-- Alternar el orden de versión (`V1 -> V2` en participantes impares, `V2 -> V1` en pares cuando sea posible) para controlar el efecto de aprendizaje.
-- Medir tiempo en segundos por tarea, acierto (`0` o `1`), uso del filtro requerido (`0` o `1`) y observaciones cualitativas.
-- Tras la ronda V1, comunicar a Byron las dificultades detectadas para implementar la mejora en V2 y comparar luego mediana de tiempo de intentos correctos, tasa de acierto y uso correcto de filtros.
+## Cómo abrir la V1 congelada
+Desde `Entrega_E2_AguasAndinas/`:
+```bash
+streamlit run app_v1.py
+```
 
-## Tareas y respuestas de referencia (datos verificados)
+## Diseño de sesiones (V1 y V2)
+- Alternar el orden cuando esté disponible V2 (`P01, P03, P05`: `V1 -> V2`; `P02, P04`: `V2 -> V1`) para controlar el efecto de aprendizaje. Si V2 aún no está lista, ejecutar la Ronda 1 sobre `app_v1.py` y entregar a Byron el listado de dificultades observadas.
+- Para cada tarea registrar: `participante_anonimo`, `version` (`V1` o `V2`), `orden_version`, `tarea_id`, `respuesta_referencia`, `respuesta_observada`, `acierto_0_1`, `tiempo_segundos`, `filtro_requerido_0_1`, `filtro_usado_0_1`, `observacion`.
 
-| `tarea_id` | Consigna para el participante | Filtro requerido | `respuesta_referencia` |
-|---|---|---|---|
-| `T1_priorizar_sector` | Identificar los 3 sectores con menor continuidad observada en 2025 bajo Política B y cobertura >= 93 %. | `politica=B`, `periodo=2025 completo`, `umbral_cobertura>=93%` | `A-S23 (97,41 %), A-S20 (97,45 %), A-S25 (97,47 %)` |
-| `T2_comparar_periodos` | Comparar el costo por m³ entre agosto y diciembre de 2025 bajo Política B (o explicar por qué ene–jul no tiene costo). | `politica=B`, `frecuencia=mes`, `rango=ago-dic 2025` | `Ene-jul: Fuera de alcance; razón de sumas global ago-dic = 45,84 CLP/m³` |
-| `T3_alerta_calidad` | Explicar qué ocurre con la cobertura e incertidumbre de continuidad en los sectores `A-S26` a `A-S29`. | `politica=B`, `sectores=A-S26..A-S29` | `Cobertura ~89,5 % por 10.660 horas ausentes en ampliación; banda de límites ~10,7 pp (no asumir 0 min)` |
+## Tareas y respuestas de referencia (alineadas con `protocolo_tareas_usuarios.csv`)
+
+| `tarea_id` | Consigna | Filtro requerido | `respuesta_referencia` | Criterio de acierto |
+|---|---|---|---|---|
+| `T1` | Usando el tablero, indique qué sector debería inspeccionarse primero en agosto a diciembre de 2025 y si la inspección es de operación o de sensor. | Período `2025-08-01` a `2025-12-31`, política `B`, umbral `80 %`, criterio `percentiles`, pestaña `Ranking` | `A-S20, inspección de operación (puntaje 93,6, cobertura 91,7 %)` | Nombra `A-S20` y `operación`. Nombrar `A-S25` o `A-S23` sin filtrar período cuenta como error de filtro. |
+| `T2` | Compare la continuidad de `A-S20` en julio y en octubre de 2025. ¿Subió o bajó y en cuántos puntos porcentuales? | Sector `A-S20`, frecuencia `mes`, período que incluya julio y octubre, pestaña `Continuidad y cobertura` | `Bajó de 98,43 % a 96,84 %, unos 1,6 pp. En octubre la cobertura es 92,3 % y el rango posible va de 89,4 % a 97,1 %` | Dirección correcta y diferencia entre `1,4` y `1,8` pp. Mencionar cobertura o rango suma como interpretación completa. |
+| `T3` | En agosto a diciembre de 2025 el sector `A-S28` aparece con inspección de sensor/medición. Explique con el tablero por qué. | Sector `A-S28`, período `2025-08-01` a `2025-12-31`, pestañas `Ranking` y `Diagnóstico de calidad` | `Su cobertura analítica es 75,9 % (2.787 de 3.672 horas), bajo el umbral de 80 %. Además la latencia excesiva llega a 21,0 % y la invalidez a 8,7 %` | Menciona cobertura bajo el umbral con su cifra aproximada. Mencionar solo latencia sin cobertura es `0`. |
