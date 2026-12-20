@@ -1,0 +1,6 @@
+RA,IL,entrega,evidencia_esperada,ruta_o_pagina_evidencia
+RA2,IL2.1,E2,"Flujo captura, limpieza, transformación y carga; contraste breve entre pandas, R y Power Query.",integracion_kpi.ipynb §1 y §5; generar_resultados.py
+RA2,IL2.3,E2,"Tablas tidy, melt de metas, claves, cardinalidades y agregaciones.",integracion_kpi.ipynb §2; integracion.py; salidas/tablas/conciliacion_cruces.csv; salidas/tablas/tipos.csv
+RA4,IL4.1,E3,Registro de riesgos de interpretación y su relación con calidad.,INTEGRACION.md; salidas/tablas/alertas_integracion.csv; salidas/tablas/comparacion_politicas.csv
+RA5,IL5.2,E2 y E3,"Completitud, consistencia y actualidad con denominadores explícitos.",integracion_kpi.ipynb §3; salidas/tablas/metricas_integradas.csv; salidas/tablas/matriz_reglas.csv
+RA6,IL6.1,E3,Seis fichas de KPI de negocio y dos métricas de efectividad visual.,salidas/tablas/fichas_kpi.csv; indicadores.py; integracion_kpi.ipynb §4 (solo KPI de negocio)

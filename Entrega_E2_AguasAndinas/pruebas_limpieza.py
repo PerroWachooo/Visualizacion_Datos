@@ -78,7 +78,8 @@ def escribir_caso(destino: Path) -> None:
         if ruta.name == "telemetria_horaria.csv":
             filas = por_lote[ruta.parent.name]
             columnas = pd.read_csv(ORIGEN / ruta, nrows=0).columns
-            pd.DataFrame(filas, columns=columnas).to_csv(salida, index=False)
+            # El verificador calcula el SHA-256 con saltos LF, también en Windows.
+            pd.DataFrame(filas, columns=columnas).to_csv(salida, index=False, lineterminator="\n")
             archivo["filas"] = len(filas)
             archivo["sha256"] = hashlib.sha256(salida.read_bytes()).hexdigest()
         else:

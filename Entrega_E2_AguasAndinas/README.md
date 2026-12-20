@@ -1,6 +1,12 @@
 # Aguas Andinas · Preparación y calidad
 
-Avance de Bastián Brito para la entrega integrada. El caso usa datos simulados de 30 sectores durante 2025. El trabajo de esta carpeta prepara la telemetría y conserva evidencia para comparar las políticas A y B y distinguir evidencia operacional de incertidumbre de medición.
+Preparación de Bastián Brito e integración de José Marin para la entrega integrada. El caso usa datos simulados de 30 sectores durante 2025. El trabajo de esta carpeta prepara la telemetría y conserva evidencia para comparar las políticas A y B y distinguir evidencia operacional de incertidumbre de medición.
+
+## Regenerar la integración y los seis KPI
+
+Desde esta carpeta, en un entorno Python activo, ejecutar `python -m pip install -r requirements.txt` y luego `python generar_resultados.py`. El proceso verifica las fuentes, ejecuta la limpieza y genera las cuatro tablas, la matriz de 12 reglas, las seis métricas de calidad y la [comparación A/B](salidas/tablas/comparacion_politicas.csv). No hace falta correr primero los comandos de preparación aislada.
+
+Ver [instrucciones para Windows, contrato de tablas y conexión con Streamlit](INTEGRACION.md), [notebook ejecutado](integracion_kpi.ipynb) y [fichas de negocio](salidas/tablas/fichas_kpi.csv). Las máscaras A/B son decisiones de implementación documentadas para revisión del equipo. Los resultados de preparación que siguen describen la etapa **anterior** a R08, R11 y R12.
 
 ## Datos de entrada
 
@@ -81,12 +87,14 @@ En los tres lotes, la preparación obtiene 3.726 de 2.273.760 celdas críticas a
 
 ## Integración con el equipo
 
-- **José:** integrar el historial y calendario, y devolver las evaluaciones de R08, R11 y R12. Acordar con Bastián el conjunto crítico de A y la elegibilidad de B por KPI. Las filas observadas que fallen una regla conservan su procedencia para distinguirlas de las horas ausentes.
+- **José:** [integración](integracion.py), [alertas R08, R11 y R12](salidas/tablas/alertas_integracion.csv) y [funciones de KPI](indicadores.py). Revisar con Bastián los criterios de A y B. Las filas observadas que fallen una regla conservan su procedencia para distinguirlas de las horas ausentes.
 - **Byron:** reutilizar las métricas de calidad con la misma población, filtro y período del tablero. La cobertura debe declarar si su universo es observado o esperado.
 - **Sepu:** incorporar la bitácora, la matriz, las pruebas de unidades y reingesta y sus rutas de evidencia en el notebook integrado. La comparación final de A y B usará las funciones de KPI del equipo.
 
 El [reparto del equipo](Reparto_Aguas_Andinas.md) detalla las restantes responsabilidades de la entrega.
 
 ## Uso de IA
+
+Codex asistió en la integración, las fichas de negocio, los KPI, la documentación y las pruebas. Se verificaron con microcasos, conciliaciones sobre los tres lotes, reejecución en carpeta nueva y comparación del cálculo filtrado con la tabla mensual y un CSV de control. Esto no sustituye la prueba del tablero del equipo.
 
 Antigravity implementó el borrador de los módulos. Codex contrastó las fórmulas con la pauta, corrigió la trazabilidad de la bitácora y las poblaciones evaluables, y verificó la preparación con casos sintéticos, los tres lotes completos y una segunda ejecución del proceso. Incorporar esta evidencia a la declaración del notebook integrado.

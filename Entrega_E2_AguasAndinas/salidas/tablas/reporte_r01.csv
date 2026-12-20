@@ -1,0 +1,4 @@
+regla_id,lote,archivo_origen,archivo_ausente,sha256_ok,filas_esperadas,filas_recibidas,columnas_esperadas,columnas_recibidas,columnas_faltantes,columnas_inesperadas,orden_columnas_exacto,cumple_r01
+R01,base,datos/base/telemetria_horaria.csv,False,True,130972,130972,11,11,,,True,True
+R01,actualizacion,datos/actualizacion/telemetria_horaria.csv,False,True,22432,22432,11,11,,,True,True
+R01,ampliacion,datos/ampliacion/telemetria_horaria.csv,False,True,100000,100000,11,11,,,True,True

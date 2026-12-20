@@ -1,0 +1,10 @@
+{
+  "filas_recibidas": 253404,
+  "copias_exactas_retiradas": 764,
+  "filas_deduplicadas": 252640,
+  "pares_fecha_carga_interpretables": 252288,
+  "cargas_antes_del_evento": 300,
+  "conflictos_medicion_id_tras_copias": 0,
+  "conflictos_sector_hora_validable": 0,
+  "filas_en_cuarentena": 0
+}

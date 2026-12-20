@@ -1,0 +1,4 @@
+metrica,nombre_cruce,etapa,numerador,denominador,valor_pct,unidad,estado,cero_coincidencias,multiples_coincidencias,coincidencia_unica_valida
+integridad_cruces,historial,integracion_validada,589,252271,0.2334790760729533,%,OK,589,0,251682
+integridad_cruces,tarifa,integracion_validada,5,155,3.225806451612903,%,OK,5,0,150
+integridad_cruces,meta,integracion_validada,12,372,3.225806451612903,%,OK,12,0,360

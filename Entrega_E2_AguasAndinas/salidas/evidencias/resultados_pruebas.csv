@@ -1,0 +1,10 @@
+prueba,estado,horas,hechos,ausentes,sin_enlace
+pruebas_integracion.PruebasIntegracion.test_costo_fuera_de_alcance,OK,,,,
+pruebas_integracion.PruebasIntegracion.test_denominador_cero,OK,,,,
+pruebas_integracion.PruebasIntegracion.test_filtro_vacio,OK,,,,
+pruebas_integracion.PruebasIntegracion.test_hora_ausente,OK,,,,
+pruebas_integracion.PruebasIntegracion.test_pesos_y_ausencia_total,OK,,,,
+pruebas_integracion.PruebasIntegracion.test_razones_y_umbral,OK,,,,
+pruebas_integracion.PruebasIntegracion.test_tarifa_ambigua,OK,,,,
+pruebas_integracion.PruebasIntegracion.test_vigencias,OK,,,,
+conjunto_completo,OK,262800.0,252640.0,11118.0,958.0
