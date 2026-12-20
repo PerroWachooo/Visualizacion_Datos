@@ -25,7 +25,7 @@ py -3.12 -m venv .venv
 
 En macOS/Linux, crear con `python3 -m venv .venv` y sustituir el ejecutable por `.venv/bin/python`. Para un entorno ya activado basta `python generar_resultados.py`. La carga verifica SHA-256 canónico LF, filas y columnas antes de transformar. Se sobrescriben salidas, no se anexan lecturas. Se pueden indicar `--raiz-datos RUTA` y `--salida RUTA`. Las fichas son documentación versionada en [salidas/tablas](salidas/tablas/), no datos derivados. [Versiones probadas](salidas/evidencias/versiones_probadas.txt) con Python 3.12.2.
 
-**Tablero:** cuando esté disponible la aplicación de Byron, el comando conjunto es `python generar_resultados.py --tablero app.py` (sustituir por el nombre real). Esa opción llama a Streamlit tras regenerar las tablas. La aplicación no forma parte de este módulo. Para cotejar la exportación, seleccionar A-S00, octubre de 2025 UTC, B y comparar con [control_octubre.csv](salidas/evidencias/control_octubre.csv), producido por el notebook.
+**Tablero:** la aplicación de Byron es [app.py](app.py) (V1 congelada en [app_v1.py](app_v1.py)). El comando conjunto es `python generar_resultados.py --tablero app.py`. Esa opción llama a Streamlit tras regenerar las tablas. La aplicación no forma parte de este módulo. Para cotejar la exportación, seleccionar A-S00, octubre de 2025 UTC, B y comparar con [control_octubre.csv](salidas/evidencias/control_octubre.csv), producido por el notebook.
 
 ## Contrato de las cuatro tablas
 

@@ -88,7 +88,7 @@ En los tres lotes, la preparación obtiene 3.726 de 2.273.760 celdas críticas a
 ## Integración con el equipo
 
 - **José:** [integración](integracion.py), [alertas R08, R11 y R12](salidas/tablas/alertas_integracion.csv) y [funciones de KPI](indicadores.py). Revisar con Bastián los criterios de A y B. Las filas observadas que fallen una regla conservan su procedencia para distinguirlas de las horas ausentes.
-- **Byron:** reutilizar las métricas de calidad con la misma población, filtro y período del tablero. La cobertura debe declarar si su universo es observado o esperado.
+- **Byron:** reutilizar las métricas de calidad con la misma población, filtro y período del tablero. La cobertura debe declarar si su universo es observado o esperado. Tablero en [app.py](app.py), diseño en [DISENO.md](DISENO.md) y sección del notebook en [tablero_diseno.ipynb](tablero_diseno.ipynb).
 - **Sepu:** incorporar la bitácora, la matriz, las pruebas de unidades y reingesta y sus rutas de evidencia en el notebook integrado. La comparación final de A y B usará las funciones de KPI del equipo.
 
 El [reparto del equipo](Reparto_Aguas_Andinas.md) detalla las restantes responsabilidades de la entrega.

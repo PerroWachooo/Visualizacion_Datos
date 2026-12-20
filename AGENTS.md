@@ -105,6 +105,16 @@ Skills del proyecto, reutilizables en E1–E4. Se invocan con `/nombre` en Claud
 
 Pendiente para cuando llegue la E2: `bitacora`.
 
+## E2 (entrega integrada, en curso)
+
+La E2 **no** vive en `04_Aguas_Andinas_alumnos/E2/`, sino en `Entrega_E2_AguasAndinas/` en la raíz del repo (convención del equipo). El Word de la E2 no está en el repo; mientras no llegue, la fuente de requisitos es `Entrega_E2_AguasAndinas/Reparto_Aguas_Andinas.md` (reparto y checklist por integrante) más `trazabilidad_curso.csv`.
+- Bastián: `limpieza.py`, `calidad.py` (R01–R07, R09, R10, seis métricas de calidad).
+- José: `integracion.py`, `indicadores.py` (`calcular_kpi`, única fuente de cálculo de los seis KPI bajo políticas A y B), `generar_resultados.py` y las cuatro tablas de `salidas/datos/`. Contrato en `INTEGRACION.md`.
+- Byron: `visualizaciones.py`, `app.py` (tablero Streamlit, V1 congelada en `app_v1.py`), `pruebas_tablero.py`, `grafico_deficiente.py`, `tablero_diseno.ipynb`, `DISENO.md`. El tablero reutiliza `calcular_kpi` y no duplica fórmulas.
+- Sepu: análisis, pruebas con usuarios y síntesis. Su punto de partida es `Entrega_E2_AguasAndinas/HANDOFF_SEPU.md`.
+
+Regenerar todo y abrir el tablero desde `Entrega_E2_AguasAndinas/`: `python generar_resultados.py --tablero app.py`. Pruebas: `python -m unittest -v pruebas_limpieza pruebas_integracion pruebas_tablero`. El venv de `04_Aguas_Andinas_alumnos/.venv` sirve.
+
 ## Claude Code y Codex en paralelo
 
 Parte del grupo usa Codex, así que la configuración de agentes está duplicada y **debe mantenerse sincronizada**:
