@@ -1,0 +1,10 @@
+# Declaración de uso de IA (E2)
+
+El curso exige declarar **y verificar** el uso de IA. Cada integrante agrega una fila apenas la use, no al final.
+
+| Fecha | Integrante | Herramienta | Para qué se usó | Cómo se verificó |
+|---|---|---|---|---|
+| 2026-10-?? | Bastián Brito | Antigravity y Codex | Implementó el borrador de `limpieza.py` y `calidad.py`; contrastó fórmulas con la pauta, corrigió la trazabilidad de la bitácora y las poblaciones evaluables. | Verificación con casos sintéticos (`pruebas_limpieza.py`), ejecución sobre los 3 lotes completos (253.404 filas) y reejecución en carpeta nueva. |
+| 2026-10-?? | José Marin | Codex | Asistió en `integracion.py`, `indicadores.py`, `generar_resultados.py`, `integracion_kpi.ipynb`, fichas de negocio y pruebas (`pruebas_integracion.py`). | 8 de 8 microcasos en OK y control del conjunto completo (`262.800` sector-horas, `11.118` ausentes, `958` sin enlace), conciliación de sumas y comparación con `control_octubre.csv`. |
+| 2026-12-20 | Byron Caices | Claude Code (Opus y Sonnet) | Desarrolló `visualizaciones.py`, `app.py`, `app_v1.py`, `visualizaciones_v1.py`, `pruebas_tablero.py`, `grafico_deficiente.py`, `DISENO.md`, `tablero_diseno.ipynb` y `HANDOFF_SEPU.md`. | 9 de 9 pruebas del tablero y 8 de 8 de integración en OK; exportación igual a `control_octubre.csv`; 6 vistas revisadas en capturas reales y ajuste de regla de confiabilidad del ranking. |
+| 2026-12-20 | Benjamín Sepúlveda (Sepu) | Antigravity (Gemini) | Estructuró `analisis.py`, `analisis_sepu.ipynb` (4 análisis obligatorios, integración de mapa de calor y `ranking_escenarios.csv`, contraste pandas/R/Power Query y 3 hallazgos preliminares), `PRUEBAS_USUARIOS.md` y la plantilla `bitacora_pruebas_usuarios.csv`. | Se ejecutó `python -B analisis.py` y `analisis_sepu.ipynb` completo desde cero con `nbconvert --execute` (0 errores), verificando todas las cifras contra `salidas/datos/`. Se corrió `pruebas_tablero.py` (9/9 OK). Pendiente: pruebas reales con usuarios en V1/V2 y cierre de `analisis_integrado.ipynb`. |
