@@ -109,7 +109,13 @@ class ResultadoLimpieza:
 
 def resolver_raiz_datos(raiz_datos: str | Path | None = None) -> Path:
     """Resuelve la carpeta raíz donde viven `metadatos.json` y `datos/`."""
-    return Path(raiz_datos).resolve() if raiz_datos is not None else RAIZ_DATOS_DEFAULT
+    if raiz_datos is not None:
+        return Path(raiz_datos).resolve()
+    base = Path(__file__).resolve().parent
+    for candidato in (base, base / "04_Aguas_Andinas_alumnos", RAIZ_DATOS_DEFAULT):
+        if (candidato / "metadatos.json").is_file():
+            return candidato
+    return RAIZ_DATOS_DEFAULT
 
 
 def cargar_metadatos(raiz_datos: str | Path | None = None) -> dict[str, Any]:

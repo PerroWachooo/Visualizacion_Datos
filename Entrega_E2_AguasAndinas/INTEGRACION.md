@@ -2,13 +2,13 @@
 
 Elaboración: José Marin · Caso docente con datos simulados. La entrega del equipo usa un solo notebook: [integracion_kpi.ipynb](integracion_kpi.ipynb) es la sección ejecutable para incorporar al de Sepu. No representa una evaluación real del servicio.
 
-## Revisión pendiente con Bastián
+## Acuerdo confirmado con Bastián (Políticas A y B)
 
-Estas decisiones están implementadas para comparar resultados, pero aún no hay acuerdo del equipo. Confirmar o proponer cambios en estos tres puntos:
+Criterios revisados y confirmados entre José Marin y Bastián Brito conforme a la pauta oficial (`Aguas_Andinas_E2_Entrega_Integrada.docx`):
 
-1. **Política A:** ¿mantenemos como críticas todas las reglas tras retirar las copias, incluidas las anomalías de primera carga (R03) y de magnitud (R12)?
-2. **Política B:** ¿conservamos las mediciones operacionales si solo falla la primera carga? ¿Mantenemos el exceso de capacidad como alerta y excluimos la salida mayor que la entrada solo del balance?
-3. **Uso en el tablero:** ¿tomamos B como vista principal y A como contraste para revisar si cambia el ranking de inspección?
+1. **Política A (conservadora):** se mantienen como críticas todas las reglas `R01–R12` tras retirar las copias exactas (`R04`), incluidas las anomalías de primera carga (`R03`) y de magnitud/balance (`R12`), además de la condición propia de cada KPI.
+2. **Política B (por indicador):** se conservan las mediciones operacionales si solo falla la primera carga (`R03`), se mantiene el exceso sobre `capacidad_m3_h` (`R12`) como alerta sin descartar la salida positiva para energía/costo, y se excluye `volumen_salida > volumen_entrada` únicamente del balance de volúmenes (`KPI-02`).
+3. **Uso en el tablero:** se adopta **B como vista principal** y **A como contraste** para evaluar la sensibilidad de los KPI y del ranking de inspección.
 
 Para evaluar el efecto, revisar la [comparación A/B](salidas/tablas/comparacion_politicas.csv) y las [filas recuperadas por regla](salidas/tablas/recuperadas_B.csv). En continuidad, B aprovecha 5.886 horas-sector adicionales (251.332 frente a 245.446); la continuidad observada pasa de 98,31 % a 98,29 %. Más cobertura no garantiza menor sesgo.
 

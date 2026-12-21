@@ -67,7 +67,8 @@ Las plantillas `plantilla_*.csv` (bitácora, fichas de indicadores, pruebas de u
 
 Las instrucciones y rúbricas de cada entrega van en `04_Aguas_Andinas_alumnos/entregas/` y **son la fuente principal de requisitos**: mandan sobre el programa y las láminas. Se leen con `textutil -convert txt -stdout <archivo>.docx`.
 - **E1:** está `entregas/Aguas_Andinas_E1_Diagnostico.docx`. Productos: `E1_diagnostico.ipynb`, `Diagnostico.pdf` (máx. 5 páginas), diccionario revisado, `perfil_calidad.csv`, `matriz_reglas.csv` y fichas de 6 KPI + 6 métricas de calidad. Rúbrica de 100 puntos.
-- **E2–E4:** si su Word todavía no está, pedirlo antes de asumir requisitos.
+- **E2 (entrega integrada):** está `entregas/Aguas_Andinas_E2_Entrega_Integrada.docx`. Paquete único `Integrada_Aguas_Andinas_Equipo04.zip` con código, README, notebook único ejecutado, tablero Streamlit (V1 y V2), `sintesis_ejecutiva.pdf` (máx. 3 páginas), fichas (6 KPI, 6 calidad y efectividad visual), bitácoras y trazabilidad.
+- **E3–E4:** si su Word todavía no está, pedirlo antes de asumir requisitos.
 
 Los PDF de la raíz se pueden leer sin poppler con PDFKit: `osascript -l JavaScript -e "ObjC.import('PDFKit'); \$.PDFDocument.alloc.initWithURL(\$.NSURL.fileURLWithPath('<ruta absoluta>')).string.js"`.
 
@@ -107,8 +108,8 @@ Pendiente para cuando llegue la E2: `bitacora`.
 
 ## E2 (entrega integrada, en curso)
 
-La E2 **no** vive en `04_Aguas_Andinas_alumnos/E2/`, sino en `Entrega_E2_AguasAndinas/` en la raíz del repo (convención del equipo). El Word de la E2 no está en el repo; mientras no llegue, la fuente de requisitos es `Entrega_E2_AguasAndinas/Reparto_Aguas_Andinas.md` (reparto y checklist por integrante) más `trazabilidad_curso.csv`.
-- Bastián: `limpieza.py`, `calidad.py` (R01–R07, R09, R10, seis métricas de calidad).
+La E2 **no** vive en `04_Aguas_Andinas_alumnos/E2/`, sino en `Entrega_E2_AguasAndinas/` en la raíz del repo (convención del equipo). La pauta oficial está en `04_Aguas_Andinas_alumnos/entregas/Aguas_Andinas_E2_Entrega_Integrada.docx`, complementada por `Entrega_E2_AguasAndinas/Reparto_Aguas_Andinas.md` y `trazabilidad_curso.csv`.
+- Bastián: `limpieza.py`, `calidad.py` (R01–R07, R09, R10, seis métricas de calidad), `fichas_calidad.csv`, `limpieza_calidad.ipynb`, `README.md` y `empaquetar_e2.py` (`Integrada_Aguas_Andinas_Equipo04.zip`).
 - José: `integracion.py`, `indicadores.py` (`calcular_kpi`, única fuente de cálculo de los seis KPI bajo políticas A y B), `generar_resultados.py` y las cuatro tablas de `salidas/datos/`. Contrato en `INTEGRACION.md`.
 - Byron: `visualizaciones.py`, `app.py` (tablero Streamlit, V1 congelada en `app_v1.py`), `pruebas_tablero.py`, `grafico_deficiente.py`, `tablero_diseno.ipynb`, `DISENO.md`. El tablero reutiliza `calcular_kpi` y no duplica fórmulas.
 - Sepu: análisis, pruebas con usuarios y síntesis. Su punto de partida es `Entrega_E2_AguasAndinas/HANDOFF_SEPU.md`.
