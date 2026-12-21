@@ -6,15 +6,13 @@ Este anexo explica por qué el tablero está armado como está. Reúne la matriz
 
 ## Alcance y fuente de requisitos
 
-El Word con la guía de la E2 no está en el repositorio, así que no pude leer las instrucciones originales. Los requisitos que usé salen de [Reparto_Aguas_Andinas.md](Reparto_Aguas_Andinas.md), donde el equipo resumió las páginas de la guía, y de [trazabilidad_curso.csv](../04_Aguas_Andinas_alumnos/trazabilidad_curso.csv). Los resultados de aprendizaje que cubre esta parte son:
+Los requisitos salen del enunciado oficial ([Aguas_Andinas_E2_Entrega_Integrada.docx](../04_Aguas_Andinas_alumnos/entregas/Aguas_Andinas_E2_Entrega_Integrada.docx)), de [Reparto_Aguas_Andinas.md](Reparto_Aguas_Andinas.md) y de [trazabilidad_curso.csv](trazabilidad_curso.csv). Los resultados de aprendizaje que cubre esta parte son:
 
-- **IL2.2:** matriz de Munzner (qué, por qué, cómo) para tres preguntas.
+- **IL2.2:** matriz de Munzner (qué, por qué, cómo) para las tres preguntas literales de la página 6.
 - **IL3.1:** un gráfico intencionalmente deficiente, el diagnóstico del error y su corrección.
 - **IL3.2:** Gestalt, atención preatentiva, marcas y canales.
 - **IL5.1:** jerarquía visual, color y filtros.
 - **IL5.2:** completitud, consistencia y actualidad con denominadores explícitos, que aquí se ven en la pestaña de diagnóstico.
-
-Queda una verificación pendiente. Las tres preguntas de Munzner de abajo son las que el reparto dice que están en la página 6 de la guía, pero las escribí a partir del enunciado del caso. Hay que compararlas con el texto de esa página apenas se consiga el Word y ajustar la redacción si difiere.
 
 ## Audiencia y decisión
 
@@ -26,9 +24,9 @@ El tablero no dice nada sobre potabilidad ni cumplimiento regulatorio. Las metas
 
 | Pregunta | Qué (datos) | Por qué (tarea) | Cómo (idioma) | Vista del tablero |
 |---|---|---|---|---|
-| **P1.** ¿Qué tres sectores priorizar para inspección y de qué tipo, operación o sensor? | Tabla sector-hora convertida a una tabla por sector con 30 filas. Atributos: sector (categórico), continuidad, diferencia de volúmenes, intensidad y costo energético (cuantitativos), cobertura (cuantitativo) y tipo de inspección (ordinal o categórico derivado). | Identificar los extremos (los tres peores) y compararlos entre sí. Se descubre además si el sector destaca por operación o por mala medición. | Barras horizontales ordenadas por valor, que usan posición en escala común. El color acento marca solo el top 3. Se reduce por agregación (de sector-hora a sector), se filtra por período, política y umbral de cobertura. | 5 Ranking, con apoyo del resumen (pestaña 1). |
-| **P2.** ¿Dónde y cuándo la continuidad cae bajo la meta y cuánto de esa brecha depende de horas ausentes? | Grilla sector × hora con estado de la lectura (observada válida, observada inválida, ausente). Atributos: sector (categórico), tiempo (ordenado), continuidad horaria (cuantitativo), estado (ordinal) y conexiones como peso. | Localizar los períodos y sectores bajo la meta, detectar tendencias semanales y distinguir qué parte es incertidumbre, que es la brecha entre el límite inferior y el superior. | Línea con banda de límites y línea de referencia de la meta, más una grilla sector × día donde la luminancia codifica cantidad. Se hace juxtaposición de cobertura y continuidad, y se agrega por semana, mes o total. | 2 Continuidad y cobertura, 3 Mapa de calor. |
-| **P3.** ¿La diferencia de volúmenes y el costo energético por m³ reflejan la operación o la incertidumbre de medición (unidades, cobertura, tarifa)? | Tabla sector-hora con volúmenes de entrada y salida en m³, energía en kWh, tarifa en CLP/kWh (solo agosto a diciembre) y banderas de calidad. Atributos cuantitativos con unidad y una condición de validez por fila. | Comparar sectores y períodos, descubrir valores atípicos y explicar cuánto cambia la razón al excluir filas dudosas. | Pequeños múltiplos con un panel por indicador y escala propia, sin doble eje. Se filtra por política A o B y se muestra al lado la métrica de calidad correspondiente. | 4 Energía y volúmenes, 6 Diagnóstico de calidad. |
+| **P1.** ¿Qué sectores combinan menor continuidad y mayor exposición interrumpida? | Tabla sector-hora convertida a una tabla por sector con 30 filas. Atributos: sector (categórico), continuidad, diferencia de volúmenes, intensidad, costo y exposición interrumpida (cuantitativos), cobertura (cuantitativo) y tipo de inspección (ordinal derivado). | Identificar los extremos (los tres peores) y compararlos entre sí, distinguiendo si destacan por operación o por baja confiabilidad de medición. | Barras horizontales ordenadas por valor, que usan posición en escala común. El color acento marca solo el top 3. Se reduce por agregación (de sector-hora a sector), se filtra por período, política y umbral de cobertura. | 5 Ranking, con apoyo del resumen (pestaña 1). |
+| **P2.** ¿Cuánto cambia la interpretación al incorporar horas desconocidas? | Grilla sector × hora con estado de la lectura (observada válida, observada inválida, ausente). Atributos: sector (categórico), tiempo (ordenado), continuidad horaria (cuantitativo), estado (ordinal) y conexiones como peso. | Localizar los períodos y sectores bajo la meta y cuantificar la incertidumbre (brecha entre límite inferior 60 min y superior 0 min en horas desconocidas). | Línea con banda de límites y línea de referencia de la meta, más una grilla sector × día/hora donde la luminancia codifica cantidad y ∅/× marcan ausencias e invalidez. Se agrega por semana, mes o total. | 2 Continuidad y cobertura, 3 Mapa de calor. |
+| **P3.** ¿Dónde coinciden mayor intensidad energética y mayor diferencia de volúmenes? | Tabla sector-hora con volúmenes de entrada y salida en m³, energía en kWh, tarifa en CLP/kWh (solo agosto a diciembre) y banderas de calidad. Atributos cuantitativos con unidad y una condición de validez por fila. | Comparar sectores y períodos, descubrir valores atípicos donde coinciden alta intensidad y alta diferencia de volúmenes, y explicar cuánto cambia la razón al excluir filas dudosas. | Pequeños múltiplos con un panel por indicador y escala propia, sin doble eje. Se filtra por política A o B y se muestra al lado la métrica de calidad correspondiente. | 4 Energía y volúmenes, 6 Diagnóstico de calidad. |
 
 ## Vistas del tablero
 
@@ -162,9 +160,14 @@ Las pruebas viven en `pruebas_tablero.py` y cubren estos casos:
 
 ## Versiones V1 y V2
 
-La V1 es `app_v1.py` y queda congelada como evidencia. La V2 se implementará después de las pruebas con usuarios reales que organiza Sepu. Las mejoras saldrán de las dificultades que se observen en esas sesiones, no de suposiciones mías, y por eso no se anota aquí ningún cambio.
+La V1 es `app_v1.py` (importa `visualizaciones_v1.py`) y queda congelada como evidencia. La V2 vive en `app.py` (con `visualizaciones.py`) e implementa mejoras basadas directamente en la Ronda 1 de pruebas reales con 3 participantes (`P01`–`P03`, 9 intentos, 77,8 % de aciertos, mediana 73,0 s):
 
-**Cambios V1 a V2:** pendiente de las pruebas con usuarios.
+**Cambios V1 a V2:**
+1. **Período rápido en barra lateral (`app.py`):** en V1, `P02` falló T1 al dejar el rango anual por defecto en vez de agosto–diciembre. En V2 se añadió el selector rápido *"Todo 2025 / Ago–Dic 2025 (con tarifas) / Personalizado"*.
+2. **Selección rápida de sector (`app.py`):** en V1, 2 de 3 participantes (`P01` en celular y `P02` en tablet) no pudieron scrollear hasta `A-S28` entre los 30 chips del `multiselect` (`P02` falló T3). En V2 se añadió *"Todos (30) / Un sector / Personalizado"*, evitando chips en la vista por defecto y ofreciendo un `selectbox` directo para inspeccionar un sector.
+3. **Umbral de cobertura numérico (`app.py`):** en V1, `P02` modificó accidentalmente el `slider` al deslizar la barra lateral táctil en tablet. En V2 se reemplazó por `number_input` (paso de 5 pp).
+4. **Gráfico de `Ranking` bajo umbral (`visualizaciones.py`):** cuando todos los sectores filtrados quedan bajo el umbral (ej. `A-S28` solo), V2 muestra la barra de cobertura rotulada (`sensor/medición`) en lugar de `"Sin datos"`, manteniendo consistencia con la tabla inferior.
+5. **Eje X de `Diagnóstico de calidad` (`visualizaciones.py`):** se ajustó de `[0, 135]` a `[0, 105]` con marcas hasta `100 %` para eliminar la escala visual artificial sobre `100 %`.
 
 ## Referencias
 

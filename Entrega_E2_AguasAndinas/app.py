@@ -1,4 +1,4 @@
-"""Tablero Streamlit V1 de la E2. Ejecutar con: streamlit run app.py desde esta carpeta."""
+"""Tablero Streamlit V2 de la E2. Ejecutar con: streamlit run app.py desde esta carpeta."""
 import datetime as dt
 
 import pandas as pd
@@ -6,7 +6,7 @@ import streamlit as st
 
 import visualizaciones as viz
 
-VERSION = "V1"
+VERSION = "V2"
 DECISION = ("Priorizar tres sectores para inspección considerando continuidad, diferencia de volúmenes "
             "(entrada menos salida), energía y confiabilidad de medición, separando la evidencia operacional "
             "de la incertidumbre de los sensores.")
@@ -125,13 +125,34 @@ cal = calendario()
 todos = sorted(cal.sector_id.unique())
 with st.sidebar:
     st.header("Filtros")
-    rango = st.date_input("Período UTC (desde y hasta, inclusive)", (dt.date(2025, 1, 1), dt.date(2025, 12, 31)),
-                          min_value=dt.date(2025, 1, 1), max_value=dt.date(2025, 12, 31))
-    sectores = tuple(st.multiselect("Sectores", todos, default=todos))
+    preset_periodo = st.radio(
+        "Período rápido",
+        ["Todo 2025", "Ago–Dic 2025 (con tarifas)", "Personalizado"],
+        index=0,
+    )
+    if preset_periodo == "Todo 2025":
+        rango = (dt.date(2025, 1, 1), dt.date(2025, 12, 31))
+    elif preset_periodo == "Ago–Dic 2025 (con tarifas)":
+        rango = (dt.date(2025, 8, 1), dt.date(2025, 12, 31))
+    else:
+        rango = st.date_input(
+            "Período UTC (desde y hasta, inclusive)",
+            (dt.date(2025, 1, 1), dt.date(2025, 12, 31)),
+            min_value=dt.date(2025, 1, 1),
+            max_value=dt.date(2025, 12, 31),
+        )
+
+    modo_sector = st.radio("Selección de sectores", ["Todos / Varios", "Un sector"], horizontal=True)
+    if modo_sector == "Un sector":
+        sectores = (st.selectbox("Sector", todos, index=0),)
+    else:
+        with st.expander("Elegir sectores (por defecto los 30)", expanded=False):
+            sectores = tuple(st.multiselect("Sectores", todos, default=todos))
+
     politica = st.radio("Política de elegibilidad", ["B", "A"], horizontal=True)
     st.caption("A conservadora, B por indicador, ver INTEGRACION.md")
     frecuencia = st.selectbox("Frecuencia", ["mes", "semana", "total"], index=0)
-    umbral = st.slider("Umbral de cobertura (%)", 0, 100, viz.UMBRAL_COBERTURA)
+    umbral = int(st.number_input("Umbral de cobertura (%)", min_value=0, max_value=100, value=viz.UMBRAL_COBERTURA, step=5))
     criterio = st.selectbox("Criterio de ranking", list(CRITERIOS), format_func=CRITERIOS.get)
 
 sel = list(rango) if isinstance(rango, (tuple, list)) else [rango]

@@ -523,11 +523,24 @@ def fig_ranking(rank_df):
     """entrada: salida de ranking
     desc: barras horizontales de puntaje con los 3 primeros en acento y baja cobertura rotulada
     salida: go.Figure ordenado por posición"""
-    if len(rank_df) == 0 or rank_df.puntaje.isna().all():
+    if len(rank_df) == 0:
         return _vacia()
     r = rank_df.copy()
     ok = r[r.puntaje.notna()].sort_values("posicion")
     sin = r[r.puntaje.isna()].sort_values("sector_id")
+    if ok.empty and len(sin):
+        etiq = [("baja cobertura (" + fmt_es(c, 1) + " % · " + str(t) + ")") if not e else "sin datos"
+                for c, e, t in zip(sin.cobertura_pct, sin.elegible_umbral, sin.tipo_inspeccion)]
+        fig = go.Figure(go.Bar(
+            x=sin.cobertura_pct.fillna(0).astype(float), y=sin.sector_id, orientation="h",
+            marker_color=PALETA["ausente"], marker_line=dict(color=PALETA["alerta"], width=1.5),
+            text=etiq, textposition="outside", cliponaxis=False, name="sin ranking",
+            hovertemplate="%{y}<br>cobertura %{x:.1f} %<extra></extra>"))
+        fig.update_yaxes(autorange="reversed")
+        fig.update_xaxes(range=[0, 105], tickvals=[0, 20, 40, 60, 80, 100], title="Cobertura analítica (%)")
+        return _marco(fig, f"{len(sin)} sector(es) fuera del ranking por baja cobertura",
+                      "Se muestra cobertura en lugar de puntaje para mantener consistencia con la tabla inferior",
+                      alto=max(320, 32 * len(sin) + 170))
     brecha = r.criterio.iloc[0] == "brecha"
     unidad = "pp bajo la meta" if brecha else "percentil promedio (0 a 100)"
     color = [PALETA["acento"] if p <= 3 else PALETA["neutro"] for p in ok.posicion]
@@ -565,7 +578,7 @@ def fig_calidad(metricas_df):
     fig = go.Figure(go.Bar(x=m.valor_pct.astype(float), y=etiqueta, orientation="h", text=texto, textposition="outside",
                            cliponaxis=False, marker_color=np.where(alerta, PALETA["alerta"], PALETA["neutro"]),
                            hovertemplate="%{y}<br>%{x:.2f} %<extra></extra>"))
-    fig.update_xaxes(range=[0, 135], title="% (cada métrica con su propio denominador)")
+    fig.update_xaxes(range=[0, 105], tickvals=[0, 20, 40, 60, 80, 100], title="% (cada métrica con su propio denominador)")
     fig.update_yaxes(autorange="reversed")
     peor = m[~bueno_alto & m.valor_pct.notna()]
     if peor.empty:
